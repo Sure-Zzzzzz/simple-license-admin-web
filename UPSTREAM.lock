@@ -1,0 +1,8 @@
+source: https://github.com/Sure-Zzzzzz/simple-license-admin-web.git
+ref: main
+commit: 7f0630233508a90b8c9d2ef7b377de31217c4f3b
+merged_at: 2026-11-23T22:40:00+08:00
+compatibility:
+  server: "2.0.0"
+  contract: "1.0.0-SNAPSHOT"
+strategy: upstream-history-preserving-merge
