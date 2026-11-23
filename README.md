@@ -1,5 +1,19 @@
 # simple-license-admin-web
 
+## Sure 平台说明
+
+本仓是上游 `Sure-Zzzzzz/simple-license-admin-web` 的 clone 衍生（保留全部上游提交历史，基线见 `UPSTREAM.lock`），在 Sure 平台中作为可信应用 `license`（显示名“授权服务”）的门户前端：
+
+- 路由前缀 `/app/license`，apiBase `/api/license/v1`；PKCE 公共客户端 `license-admin-web`（构建变量 `VITE_LICENSE_PKCE_CLIENT_ID`，经 Jenkins 凭据注入）。
+- 主题契约使用 `@sure-zzzzzz/sure-theme-contract`。
+- 镜像 `harbor.ga.gov110.cn.local/sure-zzzzzz/sure-license-admin-web:1.0.0-SNAPSHOT`，流水线 Job `sure-license-admin-web-package`。
+- 页面与 API 共用 `targetOrigin=http://sure-license-admin-web:80`，本仓 Nginx 把 `/api/license/` 反代到 `sure-license-server:8430`，Edge 经 Envoy 动态转发。
+- IAM 登记值（应用编码、菜单树、权限清单、角色族）以上游 `deploy/iam/` 与 `docs/TRUSTED_APPLICATION_ONBOARDING.md` 为准，平台差异见环境仓 `docs/可信应用注册.md`。
+- 文档：`docs/工程骨架.md`、`docs/职责与边界.md`、`docs/运行与发布.md`、`docs/验收清单.md`。
+- 上游发版后按 `UPSTREAM.lock` 用保留历史的 merge 搬运；冲突时上游功能照收，Sure 皮层（契约包名与版本、构建发布件）保留本仓。
+
+---
+
 通用产品授权管理台，以乾坤子应用接入 IAM 统一应用门户。覆盖签发方、客户与组织绑定、产品与应用绑定、模型与授权方案、客户授权、人员资格、部署激活、离线凭据交付、签发任务、吊销、签名档案及角色联动。
 
 浏览器通过 IAM 授权码与 PKCE（带一次性校验材料的授权码流程，使用 S256）获取本应用的人员访问令牌。业务请求使用 `Authorization: Bearer`，不携带 Cookie，也不接收门户人员令牌作为业务凭据。门户负责导航和主题，License Server 负责业务状态及接口、数据权限校验。
@@ -30,7 +44,7 @@ npx.cmd pnpm@9.15.4 run check
 | 业务接口 | `/api/license/v1` |
 | Portal apiBase | `/api/license/v1`；请求桥也兼容同源空值 |
 | 构建环境变量 | `VITE_LICENSE_PKCE_CLIENT_ID` |
-| 主题契约 | `@sure-zzzzzz/simple-iam-theme-contract:1.0.5` |
+| 主题契约 | `@sure-zzzzzz/sure-theme-contract:1.0.0-SNAPSHOT` |
 
 示例域名需替换为部署域名。Portal props（宿主挂载参数）包含 `routePrefix`、`apiBase`、`theme`、`onUnauthorized`；应用在自己的路由基址内导航，卸载时清理监听及旧请求状态。业务路径只拼接一次，不能出现重复的 `/api/license/v1`。
 
