@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { Plus, X } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Drawer from '@sure-zzzzzz/simple-iam-theme-contract/Drawer';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Drawer from '@sure-zzzzzz/sure-theme-contract/Drawer';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 import ConditionTreeEditor from './ConditionTreeEditor.vue';
 import RightsFieldsEditor from './RightsFieldsEditor.vue';
 import ModelPolicyEditor from './ModelPolicyEditor.vue';
@@ -118,8 +118,6 @@ const declaredFields = computed(() => [
   ...Object.keys(rightsDefs).map(name => `rights.${name}`),
   ...Object.keys(factsDefs).map(name => `facts.${name}`)
 ]);
-
-const actionOptions = computed(() => productActions.value.map(action => ({ value: action, label: action })));
 
 function fieldDefs(defs: Record<string, ModelFieldDef>, namespace: 'rights' | 'facts') {
   return Object.entries(defs).map(([name, def]) => ({ name, def, namespace }));

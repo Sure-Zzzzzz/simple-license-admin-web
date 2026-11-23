@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus, X } from 'lucide-vue-next';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import type { RightsFieldInput } from '../ui/rightsFields';
 
 withDefaults(defineProps<{ fields: RightsFieldInput[]; disabled?: boolean; label?: string }>(), { label: '权益' });

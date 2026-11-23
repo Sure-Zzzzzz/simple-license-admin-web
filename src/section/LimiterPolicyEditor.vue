@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus, X } from 'lucide-vue-next';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import type { LimiterPolicyInput, LimiterPolicyLimit } from '../api/domain';
 import { LIMITER_POLICY_UNITS, createLimiterPolicy } from '../ui/limiterPolicies';
 

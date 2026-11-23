@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { Plus, RefreshCw } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import Drawer from '@sure-zzzzzz/simple-iam-theme-contract/Drawer';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import Drawer from '@sure-zzzzzz/sure-theme-contract/Drawer';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 import {
   confirmIntegrationPlan, createIntegrationAttempt, createIntegrationPlan, getApplicationBindings,
   getIntegrationCommand, getOrganizationBinding, listCustomers, listIntegrationCommands, listProducts,

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { Plus } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Drawer from '@sure-zzzzzz/simple-iam-theme-contract/Drawer';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Drawer from '@sure-zzzzzz/sure-theme-contract/Drawer';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 import {
   createPlan, getModelVersion, getPlanVersion, listModels, listPlans, listProducts,
   patchPlanPrefill, publishPlanVersion,
@@ -18,7 +18,7 @@ import { canApi } from '../auth/permissions';
  * 授权方案节面：方案=引用已发布模型精确版本+权益预填（开授权时的默认权益）。
  * 预填键集来自模型快照的 rights 声明——编辑时回读详情，创建时从所选模型读取。
  */
-const props = defineProps<{ section: string }>();
+defineProps<{ section: string }>();
 
 const loading = ref(false);
 const submitting = ref(false);

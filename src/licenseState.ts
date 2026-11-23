@@ -1,5 +1,5 @@
 import { reactive } from 'vue';
-import type { ThemeSnapshot } from '@sure-zzzzzz/simple-iam-theme-contract';
+import type { ThemeSnapshot } from '@sure-zzzzzz/sure-theme-contract';
 
 export interface LicenseMountProps {
   container?: Element | Document;

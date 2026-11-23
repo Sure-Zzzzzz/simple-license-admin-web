@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import type { ModelConnectivityMode, ModelDevicePolicy, ModelEligibilityKind, ModelPolicies, ModelQuotaDefinition, ModelQuotaKind, ModelSubjectKind, ModelValidityKind, ProductView } from '../api/domain';
 import { cloneModelPolicies, modelOptionValues, validateModelPolicies } from '../ui/modelPolicies';
 

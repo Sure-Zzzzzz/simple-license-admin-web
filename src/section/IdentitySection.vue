@@ -2,9 +2,9 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Plus } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 import {
   createCustomer, createIssuer, listCustomers, listIssuers,
   type CustomerView, type IssuerView

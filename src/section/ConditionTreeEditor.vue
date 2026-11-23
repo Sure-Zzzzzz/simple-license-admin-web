@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import ConditionOperandEditor from './ConditionOperandEditor.vue';
 import type { CompareOp, OperandNode, TreeNode } from '../api/domain';
 

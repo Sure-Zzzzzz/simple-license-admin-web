@@ -5,13 +5,12 @@ import {
   createRevocation, getCredentialContent, listCredentials, listRevocations,
   type CredentialMetaView, type RevocationView
 } from '../api/domain';
-import type { LicensePage } from '../api/http';
 import { canApi } from '../auth/permissions';
 
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 
 const props = defineProps<{ section: string }>();
 

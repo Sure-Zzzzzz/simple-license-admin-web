@@ -99,8 +99,8 @@ describe('权益字段的类型化往返', () => {
 });
 
 describe('权益整数的输入与范围校验', () => {
-  it.each(['', ' ', '\t\n', '1.5', '-2.5', 'NaN', 'Infinity', '-Infinity', '1e309', '9007199254740992', '-9007199254740992'])
-  ('拒绝非法整数输入 %j，不转换成零或截断', raw => {
+  it.each(['', ' ', '\t\n', '1.5', '-2.5', 'NaN', 'Infinity', '-Infinity', '1e309', '9007199254740992', '-9007199254740992'])(
+  '拒绝非法整数输入 %j，不转换成零或截断', raw => {
     const fields = createRightsFields({ amount: { type: 'INTEGER' } });
     fieldOf(fields, 'amount').scalar = raw;
 

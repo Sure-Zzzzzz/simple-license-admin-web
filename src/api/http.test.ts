@@ -20,7 +20,7 @@ vi.mock('../auth/pkce', () => ({
 
 import { licenseApiUrl, request } from './http';
 import { licenseState } from '../licenseState';
-import { beginAuthorization, getAccessToken, getAuthorizationGeneration, noteAuthorizedRequest, unauthorizedRetryExhausted } from '../auth/pkce';
+import { beginAuthorization, getAccessToken, getAuthorizationGeneration, noteAuthorizedRequest } from '../auth/pkce';
 
 const storage = () => sessionStorage;
 

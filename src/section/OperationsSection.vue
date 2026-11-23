@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RefreshCw } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
-import Drawer from '@sure-zzzzzz/simple-iam-theme-contract/Drawer';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
+import Drawer from '@sure-zzzzzz/sure-theme-contract/Drawer';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import { abandonOperation, getOperation, listOperations, recoverOperation, type OperationRow } from '../api/domain';
 import type { LicensePage } from '../api/http';
 import { canApi, permissionState } from '../auth/permissions';

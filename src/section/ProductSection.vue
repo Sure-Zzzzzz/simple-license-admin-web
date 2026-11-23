@@ -9,9 +9,9 @@ import {
 import { LicenseApiError } from '../api/http';
 import { canApi, canPage } from '../auth/permissions';
 
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 
 const props = defineProps<{ section: string; productId?: string }>();
 const router = useRouter();

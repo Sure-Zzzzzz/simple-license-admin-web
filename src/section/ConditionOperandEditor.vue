@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import type { OperandNode } from '../api/domain';
 
 /**

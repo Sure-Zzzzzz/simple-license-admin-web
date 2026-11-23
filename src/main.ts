@@ -1,7 +1,7 @@
 import { createApp, type App as VueApp } from 'vue';
 import { createWebHistory, RouterView, type Router } from 'vue-router';
 import { qiankunWindow, renderWithQiankun } from 'vite-plugin-qiankun/dist/helper';
-import '@sure-zzzzzz/simple-iam-theme-contract/theme.css';
+import '@sure-zzzzzz/sure-theme-contract/theme.css';
 import { createLicenseRouter } from './router';
 import { cancelPendingAuthorization } from './auth/pkce';
 import { applyLicenseProps, licenseState, type LicenseMountProps } from './licenseState';

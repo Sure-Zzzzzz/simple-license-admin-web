@@ -2,18 +2,17 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Plus } from 'lucide-vue-next';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
-import Drawer from '@sure-zzzzzz/simple-iam-theme-contract/Drawer';
-import Pagination from '@sure-zzzzzz/simple-iam-theme-contract/Pagination';
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
-import DataTable, { type DataTableColumn } from '@sure-zzzzzz/simple-iam-theme-contract/DataTable';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
+import Drawer from '@sure-zzzzzz/sure-theme-contract/Drawer';
+import Pagination from '@sure-zzzzzz/sure-theme-contract/Pagination';
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
+import DataTable, { type DataTableColumn } from '@sure-zzzzzz/sure-theme-contract/DataTable';
 import {
   createGrant, getModelVersion, getPlanVersion, listActivations, listCustomers, listGrants, listModels, listPlans,
   listProducts, listSigningProfiles, patchGrantState, requestCredentialIssuance,
   listSubjectAssignments, type ActivationView, type CredentialSubjectBinding, type GrantView,
   type ModelPolicies, type ModelVersionView, type PlanVersionView, type SigningProfileView, type SubjectAssignmentView
 } from '../api/domain';
-import type { LicensePage } from '../api/http';
 import RightsFieldsEditor from './RightsFieldsEditor.vue';
 import { createRightsFields, serializeRightsFields, type RightsFieldInput } from '../ui/rightsFields';
 import { canApi, canPage } from '../auth/permissions';
@@ -240,19 +239,6 @@ function applyModelPolicy(snapshot: import('../api/domain').ModelSnapshot) {
 
 const needsOfflineProfile = computed(() =>
   form.mode !== 'ONLINE' && form.eligibilityKind === 'ASSIGNED_SUBJECTS' && form.subjectKind !== 'DEPLOYMENT');
-
-const validity = computed(() => {
-  if (form.perpetual) {
-    return { kind: 'PERPETUAL', startsAt: Math.floor(new Date(form.startsAt).getTime() / 1000) };
-  }
-  return {
-    kind: 'FIXED',
-    startsAt: Math.floor(new Date(form.startsAt).getTime() / 1000),
-    serviceUntil: Math.floor(new Date(form.serviceUntil).getTime() / 1000),
-    commercialGraceUntil: Math.floor(new Date(form.commercialGraceUntil).getTime() / 1000)
-  };
-});
-
 function detailLabel(row: GrantView): string {
   return row.subjectKind === "DEPLOYMENT" ? "部署激活" : "资格名单";
 }

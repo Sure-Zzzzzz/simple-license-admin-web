@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
-import PageHeader from '@sure-zzzzzz/simple-iam-theme-contract/PageHeader';
+import PageHeader from '@sure-zzzzzz/sure-theme-contract/PageHeader';
 import { getOrganizationBinding, putOrganizationBinding, type OrganizationBindingView } from '../api/domain';
 import { canApi } from '../auth/permissions';
 

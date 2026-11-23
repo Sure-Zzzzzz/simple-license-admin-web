@@ -4,4 +4,5 @@ coverage/
 test-results/
 .env
 .env.local
+.npmrc.auth
 deploy/iam/replay-registration.sql

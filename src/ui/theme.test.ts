@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createDefaultCustomThemeTokens, type ThemeSnapshot } from '@sure-zzzzzz/simple-iam-theme-contract';
+import { createDefaultCustomThemeTokens, type ThemeSnapshot } from '@sure-zzzzzz/sure-theme-contract';
 import { bindLicenseTheme } from './theme';
 
 describe('License 挂载容器主题', () => {

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import FormSelect from '@sure-zzzzzz/simple-iam-theme-contract/FormSelect';
+// 上游设计：规则表单对象由父组件持有并向下传递直接编辑；改为事件回写需同步改造父组件，随上游演进处理。
+import FormSelect from '@sure-zzzzzz/sure-theme-contract/FormSelect';
 import type { ProjectionRuleForm } from '../ui/projectionRules';
 defineProps<{ form: ProjectionRuleForm; disabled?: boolean }>();
 </script>
 
 <template>
+  <!-- eslint-disable vue/no-mutating-props -->
   <fieldset class="license-rule-editor">
     <legend>批准的应用权限</legend>
     <p class="license-hint">填写目标应用已登记并经批准的精确权限。每行一项；未填写的数据授权表示无数据权限。</p>
