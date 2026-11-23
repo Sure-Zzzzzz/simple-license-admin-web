@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { beginAuthorization, beforeUnauthorizedRetry, finishAuthorization, noteAuthorizedRequest, unauthorizedRetryExhausted } from './pkce';
+import { beginAuthorization, beforeUnauthorizedRetry, finishAuthorization, noteAuthorizedRequest, sha256Digest, unauthorizedRetryExhausted } from './pkce';
 
 const originalLocation = window.location;
+const originalCrypto = window.crypto;
 
 describe('License PKCE', () => {
   afterEach(() => {
@@ -37,3 +38,11 @@ describe('License PKCE', () => {
     expect(unauthorizedRetryExhausted()).toBe(false);
   });
 });
+  it('HTTP 环境没有 crypto.subtle 时，纯 JS SHA-256 兜底与标准结果一致', async () => {
+    vi.stubGlobal('crypto', { getRandomValues: originalCrypto.getRandomValues.bind(originalCrypto) });
+    const hex = Array.from(await sha256Digest(new TextEncoder().encode('abc'))).map(byte => byte.toString(16).padStart(2, '0')).join('');
+    expect(hex).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    const long = Array.from(await sha256Digest(new TextEncoder().encode('a'.repeat(1000)))).map(byte => byte.toString(16).padStart(2, '0')).join('');
+    expect(long).toBe('41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3');
+  });
+
