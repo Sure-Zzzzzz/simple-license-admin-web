@@ -4,7 +4,7 @@
 
 本仓是上游 `Sure-Zzzzzz/simple-license-admin-web` 的 clone 衍生（保留全部上游提交历史，基线见 `UPSTREAM.lock`），在 Sure 平台中作为可信应用 `license`（显示名“授权服务”）的门户前端：
 
-- 路由前缀 `/app/license`，apiBase `/api/license/v1`；PKCE 公共客户端 `license-admin-web`（构建变量 `VITE_LICENSE_PKCE_CLIENT_ID`，经 Jenkins 凭据注入）。
+- 路由前缀 `/app/license`，apiBase `/api/license/v1`；PKCE 公共客户端标识经 Jenkins 凭据以 `VITE_LICENSE_PKCE_CLIENT_ID` 注入（client id 不进仓）。
 - 主题契约使用 `@sure-zzzzzz/sure-theme-contract`。
 - 镜像 `harbor.ga.gov110.cn.local/sure-zzzzzz/sure-license-admin-web:1.0.0-SNAPSHOT`，流水线 Job `sure-license-admin-web-package`。
 - 页面与 API 共用 `targetOrigin=http://sure-license-admin-web:80`，本仓 Nginx 把 `/api/license/` 反代到 `sure-license-server:8430`，Edge 经 Envoy 动态转发。
