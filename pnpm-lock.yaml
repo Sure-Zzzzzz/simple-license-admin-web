@@ -624,7 +624,7 @@ packages:
     os: [win32]
 
   '@sure-zzzzzz/sure-theme-contract@1.0.0-SNAPSHOT':
-    resolution: {integrity: sha1-L7OpD3o+nclT6dknQCuEiZjNLFw=, tarball: https://gitlab.ga.gov110.cn.local/api/v4/projects/84/packages/npm/@sure-zzzzzz/sure-theme-contract/-/@sure-zzzzzz/sure-theme-contract-1.0.0-SNAPSHOT.tgz}
+    resolution: {integrity: sha1-bVPjPoaEOaFnyyp/uOAjqD0p45w=, tarball: https://gitlab.ga.gov110.cn.local/api/v4/projects/84/packages/npm/@sure-zzzzzz/sure-theme-contract/-/@sure-zzzzzz/sure-theme-contract-1.0.0-SNAPSHOT.tgz}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       vue: ^3.5.0
