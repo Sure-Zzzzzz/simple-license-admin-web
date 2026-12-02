@@ -7,6 +7,7 @@ import { canSection, firstAccessibleRoute, permissionState, sectionPages } from 
 import IdentitySection from './section/IdentitySection.vue';
 import ProductSection from './section/ProductSection.vue';
 import GrantSection from './section/GrantSection.vue';
+import GrantDetailView from './section/GrantDetailView.vue';
 import SubjectAssignmentSection from './section/SubjectAssignmentSection.vue';
 import ActivationSection from './section/ActivationSection.vue';
 import OpsSection from './section/OpsSection.vue';
@@ -98,7 +99,8 @@ onBeforeUnmount(() => { active = false; ++callbackRequest; });
         </section>
         <IdentitySection v-else-if="['issuers', 'customers'].includes(props.section)" :section="props.section" />
         <ProductSection v-else-if="['products', 'application-bindings'].includes(props.section)" :key="props.productId ?? 'products'" :section="props.section" :product-id="props.productId" />
-        <GrantSection v-else-if="props.section === 'grants'" :section="props.section" />
+        <GrantSection v-else-if="props.section === 'grants' && !props.grantId" :section="props.section" />
+        <GrantDetailView v-else-if="props.section === 'grants' && props.grantId" :key="props.grantId" :grant-id="props.grantId" />
         <SubjectAssignmentSection v-else-if="props.section === 'subject-assignments'" :key="props.grantId" :section="props.section" :grant-id="props.grantId" />
         <ActivationSection v-else-if="props.section === 'activations'" :key="props.grantId" :section="props.section" :grant-id="props.grantId" />
         <OpsSection v-else-if="['credentials', 'revocations'].includes(props.section)" :section="props.section" />
@@ -120,3 +122,4 @@ onBeforeUnmount(() => { active = false; ++callbackRequest; });
     </section>
   </main>
 </template>
+
