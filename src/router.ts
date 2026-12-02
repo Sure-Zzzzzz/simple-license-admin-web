@@ -15,7 +15,7 @@ export function createLicenseRouter(history: RouterHistory) {
     page('/issuers', 'issuers'), page('/customers', 'customers'),
     page('/customers/:customerId/organization-binding', 'organization-binding', 'customerId'),
     page('/products', 'products'), page('/products/:productId/application-bindings', 'application-bindings', 'productId'),
-    page('/products/:productId/models', 'models', 'productId'), page('/plans', 'plans'), page('/grants', 'grants'),
+    page('/products/:productId/models', 'models', 'productId'), page('/plans', 'plans'), page('/grants', 'grants'), page('/grants/:grantId', 'grants', 'grantId'),
     page('/grants/:grantId/subject-assignments', 'subject-assignments', 'grantId'),
     page('/grants/:grantId/activations', 'activations', 'grantId'), page('/credentials', 'credentials'),
     page('/operations', 'operations'), page('/revocations', 'revocations'), page('/signing-profiles', 'signing-profiles'),
@@ -52,3 +52,4 @@ export function createLicenseRouter(history: RouterHistory) {
   }
   return { router, dispose };
 }
+
